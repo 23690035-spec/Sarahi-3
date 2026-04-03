@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarahi · Diseñadora de Modas</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF6F0;
+    --blush: #EFBFC8;
+    --rose: #D4718A;
+    --lavender: #C8B8E2;
+    --sage: #B8CDB8;
+    --dusty: #E2D0BC;
+    --charcoal: #252220;
+    --muted: #8A7E78;
+    --white: #FFFFFF;
+    --eco: #7A9E7A;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--charcoal); overflow-x: hidden; }
+
+  /* ── LOGO ── */
+  .logo-mark { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-svg { width: 36px; height: 36px; }
+  .logo-text { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300; letter-spacing: 3px; text-transform: uppercase; color: var(--charcoal); }
+  .logo-text span { font-weight: 600; color: var(--rose); }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 18px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(250,246,240,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 0.5px solid rgba(212,113,138,0.15);
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
+  .nav-links a { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--rose); }
+  .nav-cta { padding: 9px 22px; background: var(--charcoal); color: white !important; transition: background 0.3s !important; }
+  .nav-cta:hover { background: var(--rose) !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--charcoal); transition: all 0.3s; }
+  .mobile-menu { display: none; position: fixed; inset: 0; top: 64px; background: var(--cream); z-index: 99; padding: 40px; flex-direction: column; gap: 28px; }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--charcoal); text-decoration: none; padding-bottom: 16px; border-bottom: 0.5px solid rgba(37,34,32,0.1); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1.1fr 0.9fr;
+    align-items: center; padding: 110px 60px 60px; gap: 40px;
+    position: relative; overflow: hidden;
+  }
+  .hero-blob { position: absolute; border-radius: 50%; pointer-events: none; }
+  .blob1 { width: 420px; height: 420px; background: radial-gradient(circle, rgba(200,184,226,0.25) 0%, transparent 70%); top: -80px; right: 10%; }
+  .blob2 { width: 280px; height: 280px; background: radial-gradient(circle, rgba(184,205,184,0.2) 0%, transparent 70%); bottom: 80px; left: 5%; }
+  .hero-eyebrow { display: flex; align-items: center; gap: 12px; font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--eco); margin-bottom: 22px; }
+  .hero-eyebrow::before { content: ''; width: 36px; height: 1px; background: var(--eco); }
+  .eco-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; background: rgba(122,158,122,0.12); border: 0.5px solid var(--eco); color: var(--eco); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 28px; }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(44px, 5.5vw, 80px); font-weight: 300; line-height: 1.05; margin-bottom: 28px; }
+  .hero-title em { font-style: italic; color: var(--rose); }
+  .hero-title .line2 { padding-left: 48px; }
+  .hero-title .line3 { color: var(--muted); font-size: 0.7em; font-weight: 300; }
+  .hero-desc { font-size: 15px; line-height: 1.9; color: var(--muted); max-width: 400px; margin-bottom: 44px; }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary { padding: 15px 36px; background: var(--charcoal); color: white; font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.3s; }
+  .btn-primary:hover { background: var(--rose); transform: translateY(-2px); }
+  .btn-ghost { padding: 14px 36px; background: transparent; color: var(--charcoal); font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; border: 1px solid rgba(37,34,32,0.25); cursor: pointer; transition: all 0.3s; }
+  .btn-ghost:hover { border-color: var(--rose); color: var(--rose); }
+
+  /* HERO VISUAL */
+  .hero-visual { position: relative; display: flex; align-items: center; justify-content: center; }
+  .hero-canvas { width: 100%; max-width: 360px; aspect-ratio: 2/3; position: relative; }
+  .canvas-main { position: absolute; inset: 0; background: linear-gradient(160deg, var(--blush) 0%, var(--lavender) 60%, var(--dusty) 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; overflow: hidden; }
+  .canvas-pattern { position: absolute; inset: 0; opacity: 0.07; background-image: repeating-linear-gradient(45deg, var(--charcoal) 0, var(--charcoal) 1px, transparent 0, transparent 50%); background-size: 14px 14px; }
+  .canvas-icon { font-size: 64px; z-index: 1; animation: float 3.5s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  .canvas-label { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; letter-spacing: 2px; color: var(--charcoal); z-index: 1; }
+  .canvas-sub { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); z-index: 1; }
+  .canvas-tag { position: absolute; bottom: -10px; right: -14px; background: var(--charcoal); color: white; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; padding: 10px 22px; transform: rotate(-2deg); z-index: 2; }
+  .canvas-accent { position: absolute; top: 16px; left: -14px; width: 56px; height: 56px; background: var(--sage); display: flex; align-items: center; justify-content: center; font-size: 24px; z-index: 2; transform: rotate(4deg); }
+
+  /* ── SECTIONS ── */
+  .section { padding: 100px 60px; }
+  .section-eyebrow { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--rose); margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
+  .section-eyebrow::after { content: ''; flex: 0 0 40px; height: 1px; background: var(--rose); }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(34px, 4vw, 58px); font-weight: 300; line-height: 1.15; margin-bottom: 48px; }
+  .section-title em { font-style: italic; color: var(--rose); }
+
+  /* ── PROYECTO ── */
+  .project-section { background: var(--charcoal); }
+  .project-section .section-eyebrow { color: var(--sage); }
+  .project-section .section-eyebrow::after { background: var(--sage); }
+  .project-section .section-title { color: var(--white); }
+  .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .project-desc { color: rgba(255,255,255,0.6); font-size: 15px; line-height: 1.9; margin-bottom: 36px; }
+  .project-highlights { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
+  .highlight { display: flex; align-items: flex-start; gap: 16px; padding: 18px 20px; border: 0.5px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); }
+  .highlight-icon { font-size: 22px; flex-shrink: 0; }
+  .highlight-text { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.6; }
+  .highlight-text strong { color: white; font-weight: 500; display: block; margin-bottom: 4px; }
+  .project-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .project-card { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; transition: transform 0.3s; }
+  .project-card:hover { transform: scale(1.04); }
+  .project-card:nth-child(1) { background: rgba(184,205,184,0.15); border: 0.5px solid rgba(184,205,184,0.3); }
+  .project-card:nth-child(2) { background: rgba(200,184,226,0.1); border: 0.5px solid rgba(200,184,226,0.25); margin-top: 28px; }
+  .project-card:nth-child(3) { background: rgba(239,191,200,0.1); border: 0.5px solid rgba(239,191,200,0.25); margin-top: -28px; }
+  .project-card:nth-child(4) { background: rgba(226,208,188,0.12); border: 0.5px solid rgba(226,208,188,0.25); }
+  .project-card-icon { font-size: 40px; }
+  .project-card-label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+
+  /* ── ABOUT ── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-desc { font-size: 15px; line-height: 1.9; color: var(--muted); margin-bottom: 24px; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 40px; }
+  .stat { padding: 28px 24px; background: var(--white); border: 0.5px solid rgba(212,113,138,0.15); }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 300; color: var(--rose); line-height: 1; }
+  .stat-lbl { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+  .about-mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .mosaic-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 42px; padding: 30px 20px; transition: transform 0.3s; }
+  .mosaic-cell:hover { transform: translateY(-4px); }
+  .mosaic-cell span { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+  .mc1 { background: linear-gradient(135deg, var(--blush), var(--lavender)); }
+  .mc2 { background: linear-gradient(135deg, var(--dusty), var(--blush)); margin-top: 24px; }
+  .mc3 { background: linear-gradient(135deg, var(--lavender), var(--sage)); margin-top: -24px; }
+  .mc4 { background: linear-gradient(135deg, var(--sage), var(--dusty)); }
+
+  /* ── PORTFOLIO ── */
+  .portfolio-bg { background: #1C1A18; }
+  .portfolio-bg .section-eyebrow { color: var(--blush); }
+  .portfolio-bg .section-eyebrow::after { background: var(--blush); }
+  .portfolio-bg .section-title { color: white; }
+  .port-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 16px; flex-wrap: wrap; gap: 16px; }
+  .port-filters { display: flex; gap: 12px; flex-wrap: wrap; }
+  .f-btn { padding: 8px 20px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; background: transparent; color: rgba(255,255,255,0.4); border: 0.5px solid rgba(255,255,255,0.15); cursor: pointer; transition: all 0.3s; font-family: 'DM Sans', sans-serif; }
+  .f-btn:hover, .f-btn.active { background: var(--rose); color: white; border-color: var(--rose); }
+  .port-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+  .port-item { position: relative; overflow: hidden; cursor: pointer; }
+  .port-item:nth-child(2) { margin-top: 32px; }
+  .port-item:nth-child(5) { margin-top: -32px; }
+  .port-thumb { aspect-ratio: 3/4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; position: relative; overflow: hidden; }
+  .port-thumb-icon { font-size: 48px; z-index: 1; }
+  .port-thumb-title { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 300; color: white; z-index: 1; text-align: center; padding: 0 14px; }
+  .port-thumb-cat { font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); z-index: 1; }
+  .port-overlay { position: absolute; inset: 0; background: rgba(212,113,138,0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; opacity: 0; transition: opacity 0.35s; }
+  .port-item:hover .port-overlay { opacity: 1; }
+  .port-overlay-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300; color: white; }
+  .port-overlay-sub { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.8); }
+
+  /* Upload placeholder */
+  .port-upload {
+    aspect-ratio: 3/4;
+    border: 1.5px dashed rgba(255,255,255,0.15);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 12px;
+    cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .port-upload:hover { border-color: var(--rose); background: rgba(212,113,138,0.05); }
+  .port-upload input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .port-upload-icon { font-size: 28px; color: rgba(255,255,255,0.2); transition: color 0.3s; }
+  .port-upload:hover .port-upload-icon { color: var(--rose); }
+  .port-upload-lbl { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.25); }
+  .port-upload-sub { font-size: 10px; color: rgba(255,255,255,0.15); }
+
+  /* ── SKILLS ── */
+  .skills-bg { background: var(--white); }
+  .skills-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .skills-list { display: flex; flex-direction: column; }
+  .skill-row { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; border-bottom: 0.5px solid rgba(37,34,32,0.1); gap: 16px; }
+  .skill-row:first-child { border-top: 0.5px solid rgba(37,34,32,0.1); }
+  .skill-name-row { font-size: 14px; color: var(--charcoal); min-width: 160px; }
+  .skill-bar-wrap { flex: 1; height: 2px; background: rgba(37,34,32,0.08); }
+  .skill-bar { height: 100%; background: var(--rose); }
+  .skill-pct { font-size: 12px; color: var(--muted); min-width: 32px; text-align: right; }
+  .tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tool-chip { padding: 14px 16px; background: var(--cream); border: 0.5px solid rgba(212,113,138,0.2); display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--charcoal); transition: all 0.3s; }
+  .tool-chip:hover { background: var(--blush); border-color: var(--rose); transform: translateY(-2px); }
+  .tool-icon { font-size: 18px; }
+
+  /* ── CONTACT ── */
+  .contact-bg { background: linear-gradient(150deg, var(--blush) 0%, var(--lavender) 50%, var(--dusty) 100%); }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .contact-info p { font-size: 15px; line-height: 1.9; color: var(--charcoal); opacity: 0.7; margin-bottom: 36px; }
+  .contact-links { display: flex; flex-direction: column; gap: 16px; }
+  .c-link { display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--charcoal); text-decoration: none; transition: all 0.3s; padding: 14px 18px; background: rgba(255,255,255,0.4); border: 0.5px solid rgba(255,255,255,0.5); }
+  .c-link:hover { background: rgba(255,255,255,0.7); transform: translateX(4px); }
+  .contact-form-box { background: rgba(255,255,255,0.55); padding: 36px; }
+  .form-label { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 8px; }
+  .form-input { width: 100%; padding: 14px 16px; margin-bottom: 20px; font-family: 'DM Sans', sans-serif; font-size: 14px; background: rgba(255,255,255,0.6); border: 0.5px solid rgba(212,113,138,0.3); outline: none; color: var(--charcoal); transition: all 0.3s; }
+  .form-input:focus { background: white; border-color: var(--rose); }
+  .form-input::placeholder { color: var(--muted); }
+  textarea.form-input { min-height: 100px; resize: vertical; }
+  .form-btn { width: 100%; padding: 16px; background: var(--charcoal); color: white; font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.3s; }
+  .form-btn:hover { background: var(--rose); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--charcoal); padding: 48px 60px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.35); letter-spacing: 1px; }
+  .footer-copy span { color: var(--rose); }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--rose); }
+
+  /* ── EASTER EGG ── */
+  .egg-btn { position: fixed; bottom: 28px; right: 28px; width: 54px; height: 54px; border-radius: 50%; background: var(--blush); border: 1.5px solid var(--rose); cursor: pointer; font-size: 26px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 24px rgba(212,113,138,0.35); z-index: 200; transition: all 0.3s; animation: eggpulse 2.5s ease-in-out infinite; }
+  @keyframes eggpulse { 0%,100%{box-shadow:0 4px 24px rgba(212,113,138,0.35)} 50%{box-shadow:0 4px 36px rgba(212,113,138,0.6)} }
+  .egg-btn:hover { transform: scale(1.12) rotate(8deg); }
+  .egg-overlay { display: none; position: fixed; inset: 0; z-index: 300; background: rgba(37,34,32,0.7); align-items: center; justify-content: center; }
+  .egg-overlay.open { display: flex; }
+  .egg-card { background: var(--cream); max-width: 420px; width: 92%; padding: 52px 44px; text-align: center; position: relative; animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275); border-top: 4px solid var(--rose); }
+  @keyframes popIn { from{transform:scale(0.4);opacity:0} to{transform:scale(1);opacity:1} }
+  .egg-close { position: absolute; top: 14px; right: 18px; background: none; border: none; font-size: 22px; cursor: pointer; color: var(--muted); font-family: 'DM Sans', sans-serif; }
+  .egg-bt21 { font-size: 72px; margin-bottom: 8px; animation: wiggle 0.6s ease-in-out infinite alternate; display: block; }
+  @keyframes wiggle { from{transform:rotate(-6deg)scale(1)} to{transform:rotate(6deg)scale(1.08)} }
+  .egg-bday { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--rose); margin-bottom: 14px; }
+  .egg-title { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 300; font-style: italic; color: var(--charcoal); margin-bottom: 20px; }
+  .egg-msg { font-size: 15px; line-height: 1.85; color: var(--muted); }
+  .egg-hearts { font-size: 20px; margin-top: 24px; letter-spacing: 10px; animation: heartbeat 1.2s ease-in-out infinite; display: block; }
+  @keyframes heartbeat { 0%,100%{transform:scale(1)} 50%{transform:scale(1.2)} }
+
+  /* ── SCROLL FADE ── */
+  .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.8s, transform 0.8s; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:900px){
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+    .hero-visual { display: none; }
+    .section { padding: 60px 24px; }
+    .project-grid, .about-grid, .contact-inner, .skills-cols { grid-template-columns: 1fr; gap: 40px; }
+    .port-grid { grid-template-columns: 1fr 1fr; }
+    .port-item:nth-child(2), .port-item:nth-child(5) { margin-top: 0; }
+    footer { padding: 32px 24px; flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo-mark" href="#home">
+    <svg class="logo-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="18" cy="18" r="17" stroke="#D4718A" stroke-width="0.8"/>
+      <path d="M24 11.5C22.5 9.8 20.2 9 18 9C14.1 9 11 11.8 11 15.5C11 19.8 15.2 20.8 18 22C21.2 23.3 25 24.5 25 28C25 31.2 22 33 18.5 33C15.5 33 12.8 31.5 11 29" stroke="#D4718A" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="18" cy="9" r="1.5" fill="#C8B8E2"/>
+      <circle cx="18" cy="33" r="1.5" fill="#C8B8E2"/>
+    </svg>
+    <span class="logo-text"><span>S</span>arahi</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#proyecto">Proyecto</a></li>
+    <li><a href="#about">Sobre mí</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact" class="nav-cta">Contacto</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#proyecto" onclick="toggleMenu()">Proyecto</a>
+  <a href="#about" onclick="toggleMenu()">Sobre mí</a>
+  <a href="#portfolio" onclick="toggleMenu()">Portfolio</a>
+  <a href="#skills" onclick="toggleMenu()">Skills</a>
+  <a href="#contact" onclick="toggleMenu()">Contacto</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-blob blob1"></div>
+  <div class="hero-blob blob2"></div>
+  <div class="hero-content fade-up">
+    <div class="hero-eyebrow">Diseñadora de Modas</div>
+    <div class="eco-badge">♻️ Moda Sostenible</div>
+    <h1 class="hero-title">
+      Moda que<br>
+      <em class="line2">respira</em><br>
+      <span class="line3">y transforma</span>
+    </h1>
+    <p class="hero-desc">
+      Diseñadora de modas apasionada por dar nueva vida a telas olvidadas. Creo chaquetas, pantalones y prendas únicas que cuentan la historia de su transformación.
+    </p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('proyecto').scrollIntoView({behavior:'smooth'})">Ver proyecto ♻️</button>
+      <button class="btn-ghost" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">Portfolio</button>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-canvas">
+      <div class="canvas-main">
+        <div class="canvas-pattern"></div>
+        <div class="canvas-icon">🧥</div>
+        <div class="canvas-label">Sarahi Studio</div>
+        <div class="canvas-sub">Upcycling · Moda · Arte</div>
+      </div>
+      <div class="canvas-tag">Colección 2024</div>
+      <div class="canvas-accent">♻️</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTO -->
+<section class="section project-section" id="proyecto">
+  <div class="fade-up">
+    <div class="section-eyebrow">Proyecto Principal</div>
+    <h2 class="section-title">Ropa que <em>renace</em></h2>
+  </div>
+  <div class="project-grid fade-up">
+    <div>
+      <p class="project-desc">
+        El proyecto nace de una visión simple pero poderosa: las telas que el mundo descarta tienen más vida por vivir. Sarahi toma telas en desuso y las transforma en prendas únicas — chaquetas, pantalones, abrigos — donde cada costura cuenta una historia de segunda oportunidad.
+      </p>
+      <div class="project-highlights">
+        <div class="highlight">
+          <div class="highlight-icon">🧥</div>
+          <div class="highlight-text">
+            <strong>Chaquetas Upcycled</strong>
+            Prendas de diseño único construidas con telas de desecho combinadas estratégicamente.
+          </div>
+        </div>
+        <div class="highlight">
+          <div class="highlight-icon">👖</div>
+          <div class="highlight-text">
+            <strong>Pantalones Reconstructed</strong>
+            Siluetas contemporáneas usando materiales que encuentran una nueva forma.
+          </div>
+        </div>
+        <div class="highlight">
+          <div class="highlight-icon">♻️</div>
+          <div class="highlight-text">
+            <strong>Zero Waste Philosophy</strong>
+            Cada recorte tiene propósito. Los residuos se convierten en detalles y acabados.
+          </div>
+        </div>
+      </div>
+      <button class="btn-primary" style="background:var(--sage);color:var(--charcoal)" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">Ver diseños →</button>
+    </div>
+    <div class="project-visual">
+      <div class="project-card"><div class="project-card-icon">🧶</div><div class="project-card-label">Telas</div></div>
+      <div class="project-card"><div class="project-card-icon">✂️</div><div class="project-card-label">Corte</div></div>
+      <div class="project-card"><div class="project-card-icon">🪡</div><div class="project-card-label">Costura</div></div>
+      <div class="project-card"><div class="project-card-icon">✨</div><div class="project-card-label">Prenda</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="fade-up">
+    <div class="section-eyebrow">Sobre mí</div>
+    <h2 class="section-title">Sarahi,<br><em>diseñadora</em></h2>
+  </div>
+  <div class="about-grid fade-up">
+    <div>
+      <p class="about-desc">Soy estudiante de diseño de modas con una visión clara: la moda puede ser bella y responsable al mismo tiempo. Mi trabajo nace de la curiosidad, de ver potencial donde otros ven basura.</p>
+      <p class="about-desc">Cada proyecto es un reto creativo, una exploración de formas, texturas y colores que ya existían pero esperaban ser reinterpretados.</p>
+      <div class="about-stats">
+        <div class="stat"><div class="stat-num">100%</div><div class="stat-lbl">Upcycled</div></div>
+        <div class="stat"><div class="stat-num">0</div><div class="stat-lbl">Tela desperdiciada</div></div>
+        <div class="stat"><div class="stat-num">∞</div><div class="stat-lbl">Creatividad</div></div>
+        <div class="stat"><div class="stat-num">♻️</div><div class="stat-lbl">Filosofía</div></div>
+      </div>
+    </div>
+    <div class="about-mosaic">
+      <div class="mosaic-cell mc1">✏️<span>Diseño</span></div>
+      <div class="mosaic-cell mc2">🎨<span>Color</span></div>
+      <div class="mosaic-cell mc3">🪡<span>Costura</span></div>
+      <div class="mosaic-cell mc4">♻️<span>Proceso</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="section portfolio-bg" id="portfolio">
+  <div class="fade-up">
+    <div class="port-header">
+      <div>
+        <div class="section-eyebrow">Trabajos</div>
+        <h2 class="section-title">Portfolio &<br>Colecciones</h2>
+      </div>
+      <div class="port-filters">
+        <button class="f-btn active" onclick="filterP(this,'all')">Todos</button>
+        <button class="f-btn" onclick="filterP(this,'upcycling')">Upcycling</button>
+        <button class="f-btn" onclick="filterP(this,'ilustracion')">Ilustración</button>
+        <button class="f-btn" onclick="filterP(this,'coleccion')">Colecciones</button>
+      </div>
+    </div>
+  </div>
+  <div class="port-grid fade-up" id="portGrid">
+    <div class="port-item" data-cat="upcycling">
+      <div class="port-thumb" style="background:linear-gradient(155deg,#4A5E4A,#7A9E7A)">
+        <div class="port-thumb-icon">🧥</div>
+        <div class="port-thumb-title">Chaqueta Patchwork</div>
+        <div class="port-thumb-cat">Upcycling · 2024</div>
+      </div>
+      <div class="port-overlay"><div class="port-overlay-title">Ver proyecto</div><div class="port-overlay-sub">Upcycling · 2024</div></div>
+    </div>
+    <div class="port-item" data-cat="ilustracion">
+      <div class="port-thumb" style="background:linear-gradient(155deg,#C8B8E2,#EFBFC8)">
+        <div class="port-thumb-icon">✏️</div>
+        <div class="port-thumb-title">Figurines de Moda</div>
+        <div class="port-thumb-cat">Ilustración · 2024</div>
+      </div>
+      <div class="port-overlay"><div class="port-overlay-title">Ver proyecto</div><div class="port-overlay-sub">Ilustración · 2024</div></div>
+    </div>
+    <div class="port-item" data-cat="upcycling">
+      <div class="port-thumb" style="background:linear-gradient(155deg,#5E4A3A,#9E7A5A)">
+        <div class="port-thumb-icon">👖</div>
+        <div class="port-thumb-title">Pantalón Reworked</div>
+        <div class="port-thumb-cat">Upcycling · 2024</div>
+      </div>
+      <div class="port-overlay"><div class="port-overlay-title">Ver proyecto</div><div class="port-overlay-sub">Upcycling · 2024</div></div>
+    </div>
+    <div class="port-item" data-cat="coleccion">
+      <div class="port-thumb" style="background:linear-gradient(155deg,#2C2C2C,#4A3F5C)">
+        <div class="port-thumb-icon">🌿</div>
+        <div class="port-thumb-title">Tierra & Hilo</div>
+        <div class="port-thumb-cat">Colección · 2023</div>
+      </div>
+      <div class="port-overlay"><div class="port-overlay-title">Ver proyecto</div><div class="port-overlay-sub">Colección · 2023</div></div>
+    </div>
+    <div class="port-item" data-cat="ilustracion">
+      <div class="port-thumb" style="background:linear-gradient(155deg,#EFBFC8,#E2D0BC)">
+        <div class="port-thumb-icon">🎨</div>
+        <div class="port-thumb-title">Bocetos Textiles</div>
+        <div class="port-thumb-cat">Ilustración · 2023</div>
+      </div>
+      <div class="port-overlay"><div class="port-overlay-title">Ver proyecto</div><div class="port-overlay-sub">Ilustración · 2023</div></div>
+    </div>
+    <!-- SLOT PARA SUBIR FOTO -->
+    <div class="port-upload" id="portUpload" data-cat="all">
+      <input type="file" accept="image/*" onchange="handleUpload(event)" title="Subir diseño">
+      <div class="port-upload-icon">+</div>
+      <div class="port-upload-lbl">Agrega tu diseño</div>
+      <div class="port-upload-sub">JPG, PNG · click aquí</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section skills-bg" id="skills">
+  <div class="fade-up">
+    <div class="section-eyebrow">Habilidades</div>
+    <h2 class="section-title">Lo que domino</h2>
+  </div>
+  <div class="skills-cols fade-up">
+    <div>
+      <div class="skills-list" id="skillsList">
+        <div class="skill-row"><span class="skill-name-row">Diseño de modas</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:0%" data-w="92"></div></div><span class="skill-pct">92%</span></div>
+        <div class="skill-row"><span class="skill-name-row">Ilustración de moda</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:0%" data-w="88"></div></div><span class="skill-pct">88%</span></div>
+        <div class="skill-row"><span class="skill-name-row">Patronaje y corte</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:0%" data-w="85"></div></div><span class="skill-pct">85%</span></div>
+        <div class="skill-row"><span class="skill-name-row">Costura a máquina</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:0%" data-w="90"></div></div><span class="skill-pct">90%</span></div>
+        <div class="skill-row"><span class="skill-name-row">Upcycling & sostenibilidad</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:0%" data-w="95"></div></div><span class="skill-pct">95%</span></div>
+        <div class="skill-row"><span class="skill-name-row">Teoría del color</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:0%" data-w="87"></div></div><span class="skill-pct">87%</span></div>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:20px">Herramientas</p>
+      <div class="tools-grid">
+        <div class="tool-chip"><span class="tool-icon">🖌️</span> Adobe Illustrator</div>
+        <div class="tool-chip"><span class="tool-icon">📐</span> Patronaje</div>
+        <div class="tool-chip"><span class="tool-icon">🖼️</span> Photoshop</div>
+        <div class="tool-chip"><span class="tool-icon">🧵</span> Costura</div>
+        <div class="tool-chip"><span class="tool-icon">📦</span> CLO 3D</div>
+        <div class="tool-chip"><span class="tool-icon">✏️</span> Sketchbook</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-bg" id="contact">
+  <div class="fade-up" style="margin-bottom:48px">
+    <div class="section-eyebrow" style="color:var(--rose)">Contacto</div>
+    <h2 class="section-title">Hablemos de<br><em>tu proyecto</em></h2>
+  </div>
+  <div class="contact-inner fade-up">
+    <div class="contact-info">
+      <p>¿Quieres una prenda upcycled única, colaborar en un proyecto o simplemente hablar de moda sostenible? Escríbeme.</p>
+      <div class="contact-links">
+        <a class="c-link" href="mailto:sarahi@studio.com">✉️ &nbsp; sarahi@studio.com</a>
+        <a class="c-link" href="#">📸 &nbsp; @sarahi.studio</a>
+        <a class="c-link" href="#">🌿 &nbsp; Disponible para proyectos</a>
+      </div>
+    </div>
+    <div class="contact-form-box">
+      <label class="form-label">Nombre</label>
+      <input class="form-input" type="text" placeholder="Tu nombre">
+      <label class="form-label">Correo</label>
+      <input class="form-input" type="email" placeholder="Tu correo">
+      <label class="form-label">Mensaje</label>
+      <textarea class="form-input" placeholder="Cuéntame tu proyecto..."></textarea>
+      <button class="form-btn" onclick="sendForm()">Enviar mensaje →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a class="logo-mark" href="#home">
+    <svg class="logo-svg" viewBox="0 0 36 36" fill="none">
+      <circle cx="18" cy="18" r="17" stroke="#D4718A" stroke-width="0.8"/>
+      <path d="M24 11.5C22.5 9.8 20.2 9 18 9C14.1 9 11 11.8 11 15.5C11 19.8 15.2 20.8 18 22C21.2 23.3 25 24.5 25 28C25 31.2 22 33 18.5 33C15.5 33 12.8 31.5 11 29" stroke="#D4718A" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="18" cy="9" r="1.5" fill="#C8B8E2"/>
+      <circle cx="18" cy="33" r="1.5" fill="#C8B8E2"/>
+    </svg>
+    <span class="logo-text" style="color:rgba(255,255,255,0.4)"><span>S</span>arahi</span>
+  </a>
+  <p class="footer-copy">© 2024 Sarahi Studio <span>·</span> Moda que renace</p>
+  <div class="footer-links">
+    <a href="#proyecto">Proyecto</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Contacto</a>
+  </div>
+</footer>
+
+<!-- EASTER EGG -->
+<button class="egg-btn" onclick="document.getElementById('eggModal').classList.add('open')" title="🐾">🐾</button>
+
+<div class="egg-overlay" id="eggModal" onclick="this.classList.remove('open')">
+  <div class="egg-card" onclick="event.stopPropagation()">
+    <button class="egg-close" onclick="document.getElementById('eggModal').classList.remove('open')">×</button>
+    <span class="egg-bt21">🐻</span>
+    <div class="egg-bday">✦ Feliz Cumpleaños ✦</div>
+    <div class="egg-title">Para Sarahi</div>
+    <p class="egg-msg">
+      Sé que vas a ser una diseñadora increíble. Aquí está tu primer portfolio. Ahora solo falta llenarlo de tus diseños.
+    </p>
+    <span class="egg-hearts">🩷 🐾 🩷</span>
+  </div>
+</div>
+
+<script>
+  // Scroll animations
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  // Skill bars animate on scroll
+  const skillObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        e.target.querySelectorAll('.skill-bar').forEach((bar, i) => {
+          setTimeout(() => {
+            bar.style.transition = 'width 1s ease';
+            bar.style.width = bar.dataset.w + '%';
+          }, i * 100);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  const sl = document.getElementById('skillsList');
+  if(sl) skillObs.observe(sl);
+
+  // Portfolio filter
+  function filterP(btn, cat) {
+    document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#portGrid .port-item').forEach(item => {
+      item.style.display = (cat === 'all' || item.dataset.cat === cat) ? 'block' : 'none';
+    });
+    const up = document.getElementById('portUpload');
+    if(up) up.style.display = cat === 'all' ? 'flex' : 'none';
+    // Reset masonry offsets on filter
+    document.querySelectorAll('.port-item').forEach((item, i) => {
+      item.style.marginTop = (cat !== 'all') ? '0' : '';
+    });
+  }
+
+  // Image upload preview
+  function handleUpload(e) {
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const grid = document.getElementById('portGrid');
+      const upload = document.getElementById('portUpload');
+      const div = document.createElement('div');
+      div.className = 'port-item';
+      div.dataset.cat = 'upcycling';
+      div.innerHTML = `
+        <div class="port-thumb" style="background:#1C1A18">
+          <img src="${ev.target.result}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.9">
+          <div class="port-thumb-title" style="position:relative;z-index:2">Mi diseño</div>
+          <div class="port-thumb-cat" style="position:relative;z-index:2">Upcycling · 2024</div>
+        </div>
+        <div class="port-overlay"><div class="port-overlay-title">Ver proyecto</div></div>
+      `;
+      grid.insertBefore(div, upload);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Contact form
+  function sendForm() {
+    alert('¡Mensaje enviado! Sarahi te contactará pronto 🌿');
+  }
+</script>
+</body>
+</html>
